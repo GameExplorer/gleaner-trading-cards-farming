@@ -11,8 +11,6 @@ Download the app for your system:
 | System | Download |
 | --- | --- |
 | Windows | [Gleaner-win-x64.exe](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-win-x64.exe) |
-| macOS (Apple Silicon) | [Gleaner-mac-arm64.dmg](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-mac-arm64.dmg) |
-| macOS (Intel) | [Gleaner-mac-x64.dmg](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-mac-x64.dmg) |
 | Linux | [Gleaner-linux-x86_64.AppImage](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-linux-x86_64.AppImage) |
 
 Older versions are on the [Releases page](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases).
@@ -57,8 +55,6 @@ Closing the window stops farming; minimise it to keep going.
 Your system may warn you when you try to open the file:
 
 - **Windows:** choose *More info*, then *Run anyway*.
-- **macOS:** try to open it once, then allow it under *System Settings > Privacy
-  & Security*. Use the `arm64` file for Apple Silicon and `x64` for Intel.
 - **Linux:** make the AppImage executable first (`chmod +x`).
 
 ### Build it yourself
@@ -89,7 +85,6 @@ user settings folder, never in the project folder:
 | --- | --- |
 | Linux | `~/.config/gleaner` |
 | Windows | `%APPDATA%\gleaner` |
-| macOS | `~/Library/Application Support/gleaner` |
 
 - The app encrypts it (`token.enc`) with the system keyring. 
 - The terminal version stores it unencrypted (`token`), readable only by your

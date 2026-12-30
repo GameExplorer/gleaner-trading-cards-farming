@@ -6,10 +6,9 @@ const path = require('node:path');
 
 function configDir(name = 'gleaner') {
   const home = os.homedir();
-  const base = {
-    win32: process.env.APPDATA || path.join(home, 'AppData', 'Roaming'),
-    darwin: path.join(home, 'Library', 'Application Support'),
-  }[process.platform] ?? (process.env.XDG_CONFIG_HOME || path.join(home, '.config'));
+  const base = process.platform === 'win32'
+    ? process.env.APPDATA || path.join(home, 'AppData', 'Roaming')
+    : process.env.XDG_CONFIG_HOME || path.join(home, '.config');
   return path.join(base, name);
 }
 

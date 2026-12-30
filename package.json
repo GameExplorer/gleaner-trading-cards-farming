@@ -49,18 +49,6 @@
         "arch": "x64"
       }
     },
-    "mac": {
-      "target": {
-        "target": "dmg",
-        "arch": [
-          "x64",
-          "arm64"
-        ]
-      },
-      "category": "public.app-category.utilities",
-      "identity": "-",
-      "hardenedRuntime": false
-    },
     "artifactName": "Gleaner-${os}-${arch}.${ext}",
     "icon": "build/icon.png"
   },
