@@ -15,7 +15,6 @@ Download the app for your system:
 | macOS (Intel) | [Gleaner-mac-x64.dmg](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-mac-x64.dmg) |
 | Linux | [Gleaner-linux-x86_64.AppImage](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases/latest/download/Gleaner-linux-x86_64.AppImage) |
 
-Your system may warn you the first time; see [Opening the download](#opening-the-download).
 Older versions are on the [Releases page](https://github.com/GameExplorer/gleaner-trading-cards-farming/releases).
 
 Or run it from source with [Node.js](https://nodejs.org) 22.12 or newer:
