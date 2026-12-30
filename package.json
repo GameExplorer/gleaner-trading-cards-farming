@@ -61,7 +61,7 @@
       "identity": "-",
       "hardenedRuntime": false
     },
-    "artifactName": "Gleaner-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Gleaner-${os}-${arch}.${ext}",
     "icon": "build/icon.png"
   },
   "desktopName": "gleaner.desktop"
