@@ -3,7 +3,6 @@
 const { plan, planTogether } = require('./plan.js');
 const { Settings } = require('./settings.js');
 
-// Give up on a game that has run alone this long without dropping anything.
 const STUCK_AFTER_MS = 10 * 3_600_000;
 const RESTART_PAUSE_MS = 5_000;
 const RETRY_MS = 5 * 60_000;
@@ -38,7 +37,6 @@ async function waitForNews(client, getMs, settings, signal) {
   const stop = signal ? AbortSignal.any([signal, news.signal]) : news.signal;
   let changed;
   do {
-    // A new interval counts from when this wait began.
     changed = new AbortController();
     const restart = () => changed.abort();
     settings.on('change', restart);

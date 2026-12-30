@@ -12,7 +12,6 @@ const clampMinutes = (minutes) => (
   Math.min(MAX_CHECK_MINUTES, Math.max(MIN_CHECK_MINUTES, Math.round(minutes)))
 );
 
-/** Emits "change" when a setting changes. Without a file, nothing is saved. */
 class Settings extends EventEmitter {
   #file;
   #checkMinutes = DEFAULT_CHECK_MINUTES;
@@ -33,7 +32,6 @@ class Settings extends EventEmitter {
     return this.#checkMinutes;
   }
 
-  /** Applies even if saving fails, in which case it throws. */
   setCheckMinutes(minutes) {
     if (!Number.isFinite(minutes)) return;
     const checkMinutes = clampMinutes(minutes);

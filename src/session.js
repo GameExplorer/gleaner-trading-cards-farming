@@ -79,7 +79,6 @@ class Session extends EventEmitter {
       return await this.#fetchGames(steamId, this.#cookies);
     } catch (err) {
       if (!(err instanceof NotLoggedInError)) throw err;
-      // Web cookies expire after about a day.
       this.#requireConnection();
       const refreshed = this.#nextWebSession();
       this.client.webLogOn();

@@ -149,7 +149,6 @@ function render() {
   $('stop').disabled = phase === 'stopping';
   $('refresh').disabled = phase !== 'ready' || loading || !connected;
 
-  // Leave the field alone while it is being edited.
   if (document.activeElement !== $('check-minutes')) $('check-minutes').value = checkMinutes;
 
   renderSummary();

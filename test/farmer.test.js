@@ -89,7 +89,6 @@ test('checks at the chosen interval, and applies a change to the current wait', 
   await advance(10);
   assert.strictEqual(checks, 2);
 
-  // Already waited longer than the new interval: check now.
   await advance(10);
   settings.setCheckMinutes(5);
   await flush();

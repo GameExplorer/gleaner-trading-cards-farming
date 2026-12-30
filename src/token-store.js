@@ -12,7 +12,6 @@ function configDir(name = 'gleaner') {
   return path.join(base, name);
 }
 
-/** Earlier versions saved the token here, unencrypted. */
 const OLD_FILES = [
   path.join(configDir('steam_farm'), 'token'),
   path.join(__dirname, '..', '.steam-token'),

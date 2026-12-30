@@ -61,7 +61,6 @@ async function start() {
   controller.resume();
 }
 
-// Two copies would fight over the same Steam account.
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {

@@ -70,7 +70,6 @@ test('runs only the picked game, and switches to another one', async (t) => {
 
   controller.resume();
   await until(controller, (s) => s.games);
-  // Skip the pause after login.
   const now = Date.now();
   t.mock.method(Date, 'now', () => now + 60_000);
 

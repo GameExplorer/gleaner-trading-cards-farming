@@ -6,7 +6,6 @@ const BULK_MAX_CHECK_MS = 30 * 60_000;
 
 // Many accounts get no drops until a game has a few hours. Those can be built up
 // for many games at once, but cards drop fastest with a single game running.
-// Only a warm-up has its own length (ms); otherwise the check interval applies.
 function plan(games, hoursRequired) {
   if (games.length === 0) return null;
 

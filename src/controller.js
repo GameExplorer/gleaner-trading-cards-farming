@@ -114,7 +114,6 @@ class Controller extends EventEmitter {
     await run.done;
   }
 
-  /** Returns the interval now in use, which is kept within the allowed range. */
   setCheckMinutes(minutes) {
     try {
       this.#settings.setCheckMinutes(minutes);
@@ -182,7 +181,6 @@ class Controller extends EventEmitter {
         onRunning: (running) => update({ running }),
       });
 
-      // Count anything that dropped between the last check and the stop.
       if (signal.aborted && !run.replaced && session === this.#session && session.loggedOn) {
         const games = await session.getGames();
         tally.update(games);
