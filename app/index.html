@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://*.steamstatic.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Card Farmer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="toolbar" hidden>
+    <button id="start">Play all</button>
+    <button id="stop" hidden>Stop</button>
+    <button id="refresh">Refresh</button>
+    <button id="signout">Sign out</button>
+  </div>
+
+  <p id="error" role="alert" hidden></p>
+
+  <main>
+    <div id="signin" hidden>
+      <h1>Sign in to Steam</h1>
+      <p>Scan a QR code with the Steam mobile app. You don't need to type your password.</p>
+      <button id="signin-button">Show QR code</button>
+      <div id="qr-area" hidden>
+        <img id="qr" alt="Sign-in QR code" width="220" height="220">
+        <p>In the app, open the Steam Guard tab and choose Scan a QR code.</p>
+      </div>
+    </div>
+
+    <div id="list" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th><th class="num">Hours</th><th class="num">Drops left</th>
+            <th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="games"></tbody>
+      </table>
+      <p id="empty" hidden></p>
+    </div>
+  </main>
+
+  <ol id="log" aria-label="Log" hidden></ol>
+
+  <footer>
+    <span id="status" role="status"></span>
+    <span id="summary"></span>
+  </footer>
+</body>
+</html>

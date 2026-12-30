@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  --bg: #1e2023;
+  --bar: #2a2d31;
+  --line: #3a3e44;
+  --text: #dcdee0;
+  --muted: #9a9fa6;
+  --green: #86b86b;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  min-width: 64px;
+  padding: 4px 12px;
+  border: 1px solid #50555c;
+  border-radius: 3px;
+  background: #3a3e44;
+  color: inherit;
+  font: inherit;
+}
+button:hover:not(:disabled) { background: #474c53; }
+button:disabled { color: #7b8087; border-color: var(--line); background: var(--bar); }
+
+#toolbar { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--bar); }
+#start { background: #44702f; border-color: #5a8a43; }
+#start:hover:not(:disabled) { background: #4f8037; }
+#start:disabled { background: var(--bar); border-color: var(--line); }
+#signout { margin-left: auto; }
+
+#error { margin: 0; padding: 6px 10px; background: #6b2c2c; }
+
+main { flex: 1; overflow-y: auto; }
+
+#signin { padding: 24px; }
+h1 { margin: 0; font-size: 18px; font-weight: 600; }
+#qr { display: block; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  position: sticky;
+  top: 0;
+  padding: 5px 10px;
+  background: var(--bg);
+  box-shadow: inset 0 -1px var(--line);
+  color: var(--muted);
+  font-weight: normal;
+  text-align: left;
+}
+td { padding: 4px 10px; border-bottom: 1px solid #2b2e32; }
+tbody tr:hover { background: #26292d; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.state { width: 90px; color: var(--green); }
+.action { width: 1%; }
+
+.game { display: flex; align-items: center; gap: 10px; }
+.art { flex: none; width: 92px; height: 35px; background: var(--bar); }
+.art img { display: block; width: 100%; height: 100%; }
+#empty { padding: 0 10px; color: var(--muted); }
+
+#log {
+  flex: none;
+  height: 120px;
+  margin: 0;
+  padding: 6px 10px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 12px;
+}
+#log time { margin-right: 10px; color: var(--muted); }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bar);
+  font-size: 12px;
+}
