@@ -104,6 +104,15 @@ test('play all runs every game at once', async (t) => {
   await controller.stop();
 });
 
+test('changes the check interval and reports the one in use', () => {
+  const { controller } = setup();
+  assert.strictEqual(controller.snapshot().checkMinutes, 10);
+  assert.strictEqual(controller.setCheckMinutes(25), 25);
+  assert.strictEqual(controller.setCheckMinutes(NaN), 25);
+  assert.strictEqual(controller.setCheckMinutes(1), 5);
+  assert.strictEqual(controller.snapshot().checkMinutes, 5);
+});
+
 test('refreshing while disconnected gives a readable error', async () => {
   const { controller, client } = setup();
   controller.resume();

@@ -34,13 +34,16 @@ never entered into the program.
 - **Play** next to a game runs only that game until its cards have dropped.
   Pressing it on another game switches to that one.
 
+**Check for drops every** sets how often the app looks for dropped cards, from 5 to
+60 minutes (10 by default). You can change it while games are running.
+
 Closing the window stops farming; minimise it to keep going.
 
 ## How it works
 
 1. Reads your badge pages to find games with drops left.
-2. Runs the games you chose, and checks for drops every 10 minutes or as soon as
-   Steam reports a new item.
+2. Runs the games you chose, and checks for drops every 10 minutes (adjustable in
+   the app) or as soon as Steam reports a new item.
    - **Play all** runs them all at once. Steam allows 32 at a time, so with more
      than that they take turns.
    - **Play** on one game runs it alone. Cards tend to drop faster this way.

@@ -128,7 +128,7 @@ function renderLog(log) {
 }
 
 function render() {
-  const { phase, qr, error, loading, connected } = state;
+  const { phase, qr, error, loading, connected, checkMinutes } = state;
   const signedOut = phase === 'signedOut' || phase === 'scanning';
   const busy = phase === 'farming' || phase === 'stopping';
 
@@ -149,6 +149,9 @@ function render() {
   $('stop').disabled = phase === 'stopping';
   $('refresh').disabled = phase !== 'ready' || loading || !connected;
 
+  // Leave the field alone while it is being edited.
+  if (document.activeElement !== $('check-minutes')) $('check-minutes').value = checkMinutes;
+
   renderSummary();
   renderGames(state);
   renderLog(state.log);
@@ -164,6 +167,9 @@ $('signin-button').addEventListener('click', () => farmer.signIn());
 $('start').addEventListener('click', () => farmer.start());
 $('stop').addEventListener('click', () => farmer.stop());
 $('refresh').addEventListener('click', () => farmer.refresh());
+$('check-minutes').addEventListener('change', async ({ target }) => {
+  target.value = await farmer.setCheckMinutes(target.valueAsNumber);
+});
 $('signout').addEventListener('click', () => {
   if (confirm('Sign out and delete the saved login?')) farmer.signOut();
 });

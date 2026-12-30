@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('farmer', {
   start: (appId) => ipcRenderer.invoke('start', appId),
   stop: () => ipcRenderer.invoke('stop'),
   refresh: () => ipcRenderer.invoke('refresh'),
+  setCheckMinutes: (minutes) => ipcRenderer.invoke('setCheckMinutes', minutes),
   signOut: () => ipcRenderer.invoke('signOut'),
 });

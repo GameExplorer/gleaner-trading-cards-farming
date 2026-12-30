@@ -37,6 +37,16 @@ button:disabled { color: #7b8087; border-color: var(--line); background: var(--b
 
 #toolbar { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--bar); }
 #signout { margin-left: auto; }
+#interval { display: flex; align-items: center; gap: 6px; margin-left: 10px; color: var(--muted); }
+#check-minutes {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid #50555c;
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
 
 #error { margin: 0; padding: 6px 10px; background: #6b2c2c; }
 

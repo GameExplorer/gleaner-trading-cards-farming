@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const { EventEmitter } = require('node:events');
 
 const { farm } = require('../src/farmer.js');
+const { Settings } = require('../src/settings.js');
 const { Tally, formatDuration } = require('../src/tally.js');
 
 test('farms until no drops are left, then returns', async (t) => {
@@ -48,6 +49,56 @@ test('farms until no drops are left, then returns', async (t) => {
   assert.ok(lines.some((line) => line.endsWith('Card dropped in Game (1 left).')));
   assert.ok(lines.some((line) => line.endsWith('Card dropped in Game (0 left).')));
   assert.strictEqual(tally.cards, 2);
+});
+
+test('checks at the chosen interval, and applies a change to the current wait', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const settings = new Settings();
+  settings.setCheckMinutes(60);
+  const abort = new AbortController();
+  const flush = () => new Promise((resolve) => setImmediate(resolve));
+  const client = Object.assign(new EventEmitter(), { steamID: {}, gamesPlayed: () => {} });
+
+  let checks = 0;
+  const run = farm({
+    client,
+    getGames: async () => { checks += 1; return [{ appId: 440, name: 'Game', drops: 1, hours: 5 }]; },
+    isPlayable: () => true,
+    hoursRequired: 0,
+    tally: new Tally(),
+    settings,
+    signal: abort.signal,
+    log: () => {},
+  });
+  const advance = async (minutes) => {
+    t.mock.timers.tick(minutes * 60_000);
+    await flush();
+    t.mock.timers.tick(5_000); // the pause between checks
+    await flush();
+  };
+
+  await flush();
+  assert.strictEqual(checks, 1);
+  await advance(20);
+  assert.strictEqual(checks, 1);
+
+  // 20 minutes have passed: 30 leaves 10 to go, not another 30.
+  settings.setCheckMinutes(30);
+  await flush();
+  assert.strictEqual(checks, 1);
+  await advance(10);
+  assert.strictEqual(checks, 2);
+
+  // Already waited longer than the new interval: check now.
+  await advance(10);
+  settings.setCheckMinutes(5);
+  await flush();
+  await advance(0);
+  assert.strictEqual(checks, 3);
+
+  abort.abort();
+  await run;
+  assert.strictEqual(settings.listenerCount('change'), 0);
 });
 
 test('counts several drops across games', () => {

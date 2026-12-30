@@ -1,6 +1,7 @@
 'use strict';
 
 const { plan, planTogether } = require('./plan.js');
+const { Settings } = require('./settings.js');
 
 // Give up on a game that has run alone this long without dropping anything.
 const STUCK_AFTER_MS = 10 * 3_600_000;
@@ -22,7 +23,8 @@ function sleep(ms, signal) {
   });
 }
 
-async function waitForNews(client, ms, signal) {
+async function waitForNews(client, getMs, settings, signal) {
+  const startedAt = Date.now();
   const news = new AbortController();
   const wake = () => news.abort();
   const listeners = {
@@ -33,12 +35,21 @@ async function waitForNews(client, ms, signal) {
   };
 
   for (const [event, listener] of Object.entries(listeners)) client.on(event, listener);
-  await sleep(ms, signal ? AbortSignal.any([signal, news.signal]) : news.signal);
+  const stop = signal ? AbortSignal.any([signal, news.signal]) : news.signal;
+  let changed;
+  do {
+    // A new interval counts from when this wait began.
+    changed = new AbortController();
+    const restart = () => changed.abort();
+    settings.on('change', restart);
+    await sleep(Math.max(0, startedAt + getMs() - Date.now()), AbortSignal.any([stop, changed.signal]));
+    settings.removeListener('change', restart);
+  } while (changed.signal.aborted && !stop.aborted);
   for (const [event, listener] of Object.entries(listeners)) client.removeListener(event, listener);
 }
 
 async function farm({
-  client, getGames, isPlayable, hoursRequired, tally,
+  client, getGames, isPlayable, hoursRequired, tally, settings = new Settings(),
   together = false, only = null, signal, log: report = log, onGames = () => {}, onRunning = () => {},
 }) {
   // Hours idled by this run, in case the badge page is slow to update.
@@ -105,7 +116,7 @@ async function farm({
     client.gamesPlayed(step.games.map((game) => game.appId));
     const startedAt = Date.now();
     onRunning(step.games.map((game) => game.appId));
-    await waitForNews(client, step.ms, signal);
+    await waitForNews(client, () => step.ms ?? settings.checkMinutes * 60_000, settings, signal);
     const elapsed = Date.now() - startedAt;
 
     // Stopping between checks also prompts Steam to record playtime and drops.

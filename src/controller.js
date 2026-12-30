@@ -4,12 +4,14 @@ const { EventEmitter } = require('node:events');
 
 const { farm } = require('./farmer.js');
 const { Session } = require('./session.js');
+const { Settings } = require('./settings.js');
 const { Tally } = require('./tally.js');
 
 const LOG_LINES = 200;
 
 class Controller extends EventEmitter {
   #options;
+  #settings;
   #session = null;
   #run = null;
   #tally = null;
@@ -31,6 +33,7 @@ class Controller extends EventEmitter {
   constructor(options) {
     super();
     this.#options = options;
+    this.#settings = options.settings ?? new Settings();
   }
 
   snapshot() {
@@ -39,6 +42,7 @@ class Controller extends EventEmitter {
       ...this.#state,
       connected: session?.loggedOn ?? false,
       blocked: session?.blocked ?? false,
+      checkMinutes: this.#settings.checkMinutes,
       cards: this.#tally?.cards ?? null,
       elapsedMs: this.#startedAt ? (this.#endedAt ?? Date.now()) - this.#startedAt : null,
     };
@@ -110,6 +114,17 @@ class Controller extends EventEmitter {
     await run.done;
   }
 
+  /** Returns the interval now in use, which is kept within the allowed range. */
+  setCheckMinutes(minutes) {
+    try {
+      this.#settings.setCheckMinutes(minutes);
+    } catch (err) {
+      this.#log(`Could not save the settings: ${err.message}`);
+    }
+    this.#changed();
+    return this.#settings.checkMinutes;
+  }
+
   close() {
     this.#run?.abort.abort();
     this.#session?.close();
@@ -160,6 +175,7 @@ class Controller extends EventEmitter {
         together: target === null,
         only: target,
         tally,
+        settings: this.#settings,
         signal,
         log: (line) => this.#log(line),
         onGames: (games) => update({ games }),
