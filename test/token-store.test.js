@@ -12,7 +12,7 @@ const encode = (token) => Buffer.from(token).reverse();
 const decode = (data) => Buffer.from(data).reverse().toString();
 
 function setup(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'steam_farm-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gleaner-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, 'config', 'token.enc');
   const old = path.join(dir, '.steam-token');

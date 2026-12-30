@@ -30,13 +30,12 @@ button {
   color: inherit;
   font: inherit;
 }
-button:hover:not(:disabled) { background: #474c53; }
+button:hover:not(:disabled) { background: #474c53; cursor: pointer; }
 button:disabled { color: #7b8087; border-color: var(--line); background: var(--bar); }
+.play { background: #44702f; border-color: #5a8a43; }
+.play:hover:not(:disabled) { background: #4f8037; }
 
 #toolbar { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--bar); }
-#start { background: #44702f; border-color: #5a8a43; }
-#start:hover:not(:disabled) { background: #4f8037; }
-#start:disabled { background: var(--bar); border-color: var(--line); }
 #signout { margin-left: auto; }
 
 #error { margin: 0; padding: 6px 10px; background: #6b2c2c; }
@@ -63,6 +62,7 @@ tbody tr:hover { background: #26292d; }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .state { width: 90px; color: var(--green); }
 .action { width: 1%; }
+.action button { width: 76px; }
 
 .game { display: flex; align-items: center; gap: 10px; }
 .art { flex: none; width: 92px; height: 35px; background: var(--bar); }

@@ -28,22 +28,22 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          "dist/win-unpacked/Steam Card Farmer.exe" &
+          "dist/win-unpacked/Gleaner.exe" &
           sleep 10
           kill $!
 
       - name: Check that the macOS app is signed and starts
         if: runner.os == 'macOS'
         run: |
-          app="dist/mac-arm64/Steam Card Farmer.app"
+          app="dist/mac-arm64/Gleaner.app"
           codesign --verify --deep --strict "$app"
-          "$app/Contents/MacOS/Steam Card Farmer" &
+          "$app/Contents/MacOS/Gleaner" &
           sleep 10
           kill $!
 
       - uses: actions/upload-artifact@v7
         with:
-          name: steam-card-farmer-${{ runner.os }}
+          name: gleaner-${{ runner.os }}
           path: |
             dist/*.AppImage
             dist/*.exe

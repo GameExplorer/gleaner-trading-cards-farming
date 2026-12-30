@@ -1,7 +1,7 @@
 {
-  "name": "steam_farm",
+  "name": "gleaner",
   "version": "1.0.0",
-  "description": "Steam trading card farmer",
+  "description": "Trading card farmer",
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
@@ -28,8 +28,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "io.github.steam_farm",
-    "productName": "Steam Card Farmer",
+    "appId": "io.github.gameexplorer.gleaner",
+    "productName": "Gleaner",
     "directories": {
       "output": "dist"
     },
@@ -61,8 +61,8 @@
       "identity": "-",
       "hardenedRuntime": false
     },
-    "artifactName": "Steam-Card-Farmer-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Gleaner-${version}-${os}-${arch}.${ext}",
     "icon": "build/icon.png"
   },
-  "desktopName": "steam_farm.desktop"
+  "desktopName": "gleaner.desktop"
 }

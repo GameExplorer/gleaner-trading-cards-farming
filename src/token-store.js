@@ -4,17 +4,20 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-/** Earlier versions saved the token here. */
-const OLD_FILE = path.join(__dirname, '..', '.steam-token');
-
-function configDir() {
+function configDir(name = 'gleaner') {
   const home = os.homedir();
   const base = {
     win32: process.env.APPDATA || path.join(home, 'AppData', 'Roaming'),
     darwin: path.join(home, 'Library', 'Application Support'),
   }[process.platform] ?? (process.env.XDG_CONFIG_HOME || path.join(home, '.config'));
-  return path.join(base, 'steam_farm');
+  return path.join(base, name);
 }
+
+/** Earlier versions saved the token here, unencrypted. */
+const OLD_FILES = [
+  path.join(configDir('steam_farm'), 'token'),
+  path.join(__dirname, '..', '.steam-token'),
+];
 
 const readFile = (file) => {
   try {
@@ -69,13 +72,13 @@ function createStore({ file, encode = (token) => token, decode = String, legacy 
 }
 
 function cliStore() {
-  return createStore({ file: path.join(configDir(), 'token'), legacy: [OLD_FILE] });
+  return createStore({ file: path.join(configDir(), 'token'), legacy: OLD_FILES });
 }
 
 async function appStore(safeStorage) {
-  const legacy = [path.join(configDir(), 'token'), OLD_FILE];
+  const legacy = [path.join(configDir(), 'token'), ...OLD_FILES];
   if (!(await safeStorage.isAsyncEncryptionAvailable())) {
-    return createStore({ file: path.join(configDir(), 'token'), legacy: [OLD_FILE] });
+    return createStore({ file: path.join(configDir(), 'token'), legacy: OLD_FILES });
   }
   return createStore({
     file: path.join(configDir(), 'token.enc'),

@@ -21,7 +21,7 @@ function createWindow() {
     height: 800,
     minWidth: 640,
     minHeight: 500,
-    title: 'Steam Card Farmer',
+    title: 'Gleaner',
     icon: path.join(__dirname, 'icon.png'),
     backgroundColor: '#1e2023',
     autoHideMenuBar: true,

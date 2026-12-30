@@ -70,7 +70,9 @@ class Session extends EventEmitter {
   }
 
   async getGames() {
+    this.#requireConnection();
     if (!this.#cookies) await this.#nextWebSession();
+    this.#requireConnection();
     const steamId = this.client.steamID.getSteamID64();
 
     try {
@@ -78,6 +80,7 @@ class Session extends EventEmitter {
     } catch (err) {
       if (!(err instanceof NotLoggedInError)) throw err;
       // Web cookies expire after about a day.
+      this.#requireConnection();
       const refreshed = this.#nextWebSession();
       this.client.webLogOn();
       await refreshed;
@@ -91,6 +94,10 @@ class Session extends EventEmitter {
     clearTimeout(this.#retry);
     if (this.client.steamID) this.client.gamesPlayed([]);
     this.client.logOff();
+  }
+
+  #requireConnection() {
+    if (!this.#loggedOn) throw new Error('not connected to Steam');
   }
 
   #nextWebSession() {

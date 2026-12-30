@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 let state = null;
 let receivedAt = 0;
 let renderedGames = '';
-let renderedLog = '';
+let renderedLog = 0;
 
 function statusText({ phase, connected, blocked, running, games }) {
   if (phase === 'signedOut') return 'Signed out';
@@ -55,11 +55,13 @@ function element(tag, text, className) {
 function playButton(game, { phase, loading, target, running }) {
   const isCurrent = target === game.appId
     || (target === null && running.length === 1 && running[0] === game.appId);
-  const button = element('button', isCurrent ? 'Stop' : 'Play');
+  const isPlaying = !isCurrent && running.includes(game.appId);
+  const label = isCurrent ? 'Stop' : isPlaying ? 'Playing' : 'Play';
+  const button = element('button', label, isCurrent ? '' : 'play');
   button.dataset.appId = game.appId;
-  button.disabled = loading || (phase !== 'ready' && phase !== 'farming');
+  button.disabled = isPlaying || loading || (phase !== 'ready' && phase !== 'farming');
   button.setAttribute('aria-label', `${button.textContent} ${game.name}`);
-  button.title = isCurrent ? 'Stop farming' : 'Run only this game';
+  button.title = isCurrent ? 'Stop farming' : isPlaying ? 'Already running' : 'Run only this game';
   button.addEventListener('click', () => {
     if (isCurrent) farmer.stop();
     else farmer.start(game.appId);
@@ -113,9 +115,9 @@ function renderGames({ games, running, loading, phase, target }) {
 }
 
 function renderLog(log) {
-  const key = `${log.length}:${log.at(-1)?.time}`;
-  if (key === renderedLog) return;
-  renderedLog = key;
+  const newest = log.at(-1)?.id ?? 0;
+  if (newest === renderedLog) return;
+  renderedLog = newest;
 
   $('log').replaceChildren(...log.map(({ time, line }) => {
     const item = document.createElement('li');
@@ -126,7 +128,7 @@ function renderLog(log) {
 }
 
 function render() {
-  const { phase, qr, error, loading } = state;
+  const { phase, qr, error, loading, connected } = state;
   const signedOut = phase === 'signedOut' || phase === 'scanning';
   const busy = phase === 'farming' || phase === 'stopping';
 
@@ -145,7 +147,7 @@ function render() {
   $('start').disabled = phase !== 'ready' || loading;
   $('stop').hidden = !busy;
   $('stop').disabled = phase === 'stopping';
-  $('refresh').disabled = phase !== 'ready' || loading;
+  $('refresh').disabled = phase !== 'ready' || loading || !connected;
 
   renderSummary();
   renderGames(state);

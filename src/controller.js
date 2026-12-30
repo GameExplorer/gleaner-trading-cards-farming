@@ -15,6 +15,7 @@ class Controller extends EventEmitter {
   #tally = null;
   #endedAt = null;
   #startedAt = null;
+  #lastLogId = 0;
 
   #state = {
     phase: 'signedOut',
@@ -121,10 +122,7 @@ class Controller extends EventEmitter {
     const session = new Session({ auth, createClient, fetchGames, log: (line) => this.#log(line) });
     this.#session = session;
     session.on('status', () => this.#changed());
-    session.on('expired', () => {
-      this.#run?.abort.abort();
-      this.#reset('The saved login is no longer valid. Sign in again.');
-    });
+    session.on('expired', () => this.#reset('The saved login is no longer valid. Sign in again.'));
 
     try {
       await session.connect(token);
@@ -142,6 +140,8 @@ class Controller extends EventEmitter {
     const { signal } = run.abort;
     const { target } = this.#state;
     const tally = new Tally();
+    // The login can end while a badge page is still loading.
+    const update = (changes) => { if (session === this.#session) this.#set(changes); };
     this.#tally = tally;
     this.#startedAt = Date.now();
     this.#endedAt = null;
@@ -162,22 +162,22 @@ class Controller extends EventEmitter {
         tally,
         signal,
         log: (line) => this.#log(line),
-        onGames: (games) => this.#set({ games }),
-        onRunning: (running) => this.#set({ running }),
+        onGames: (games) => update({ games }),
+        onRunning: (running) => update({ running }),
       });
 
       // Count anything that dropped between the last check and the stop.
       if (signal.aborted && !run.replaced && session === this.#session && session.loggedOn) {
         const games = await session.getGames();
         tally.update(games);
-        this.#set({ games });
+        update({ games });
       }
     } catch (err) {
-      this.#set({ error: err.message });
+      update({ error: err.message });
     }
 
-    this.#run = null;
     if (session !== this.#session) return;
+    this.#run = null;
 
     this.#endedAt = Date.now();
     this.#log(`${signal.aborted ? 'Stopped' : 'Done'}. ${tally.summary()}`);
@@ -185,6 +185,8 @@ class Controller extends EventEmitter {
   }
 
   #reset(error) {
+    this.#run?.abort.abort();
+    this.#run = null;
     this.#session?.close();
     this.#session = null;
     this.#tally = null;
@@ -194,7 +196,7 @@ class Controller extends EventEmitter {
   }
 
   #log(line) {
-    const entry = { time: Date.now(), line };
+    const entry = { id: ++this.#lastLogId, time: Date.now(), line };
     this.#set({ log: [...this.#state.log, entry].slice(-LOG_LINES) });
   }
 
